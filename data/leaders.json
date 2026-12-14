@@ -1,6 +1,22 @@
 {
   "items": [
-    {"name": "Есмагамбетова Жанна Муратовна", "position": "Директор", "photo": "", "reception": "", "room": "", "phone": "", "bio": ""},
-    {"name": "Махметова Гульнара Ермековна", "position": "Заместитель директора", "photo": "", "reception": "", "room": "", "phone": "", "bio": ""}
+    {
+      "name": "Есмагамбетова Жанна Муратовна",
+      "position": "Директор",
+      "photo": "",
+      "reception": "",
+      "room": "",
+      "phone": "",
+      "bio": ""
+    },
+    {
+      "name": "Махметова Гульнара Ермековна",
+      "position": "Заместитель директора",
+      "photo": "uploads/fefb0e45-587e-4f01-815e-f93d554c1746.jpg",
+      "reception": "",
+      "room": "",
+      "phone": "",
+      "bio": ""
+    }
   ]
 }
