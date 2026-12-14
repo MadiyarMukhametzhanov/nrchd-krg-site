@@ -78,8 +78,10 @@ async function renderFooter() {
 
 function newsCard(n) {
   const img = safeUrl(n.image);
+  const f = parseInt(n.focus, 10);
+  const pos = Number.isFinite(f) ? Math.min(100, Math.max(0, f)) : 50;
   return '<a class="news-card" href="novosti.html#' + esc(n.id) + '">' +
-    (img ? '<img src="' + img + '" alt="">' : '<div class="placeholder">Фото к новости</div>') +
+    (img ? '<img src="' + img + '" alt="" style="object-position:50% ' + pos + '%">' : '<div class="placeholder">Фото к новости</div>') +
     '<span class="date">' + fmtDate(n.date) + '</span>' +
     '<h3>' + esc(n.title) + '</h3>' +
     '<p>' + esc(n.summary || '') + '</p></a>';

@@ -29,6 +29,7 @@ collections:
               - { label: "Заголовок", name: title, widget: string }
               - { label: "Кратко (для карточки)", name: summary, widget: text, required: false }
               - { label: "Фото", name: image, widget: image, required: false }
+              - { label: "Положение фото в карточке на главной (0 — верх, 50 — центр, 100 — низ)", name: focus, widget: number, value_type: int, min: 0, max: 100, default: 50, required: false }
               - { label: "Текст новости (абзац — с новой строки)", name: body, widget: text }
               - { label: "Ссылка на публикацию Instagram (необязательно, вида https://www.instagram.com/p/...)", name: instagram, widget: string, required: false }
               - { label: "Видео (файл MP4, до 50 МБ, необязательно)", name: video, widget: file, required: false }
