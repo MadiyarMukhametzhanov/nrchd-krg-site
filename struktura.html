@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Структура и отделы — ННЦРЗ, Карагандинская область</title>
+<meta name="claude:search" content="Официальный сайт территориального департамента по Карагандинской области национального центра развития здравоохранения: руководство, структура и отделы, новости, статистика, документы и контакты. Светлые страницы с тёмно-синей шапкой и бирюзовыми акцентами.">
+<meta name="description" content="Отделы, кабинеты и специалисты территориального департамента">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main>
+<section class="wrap">
+<h1 class="page-title">Структура и отделы</h1>
+<p class="lead">Отделы территориального департамента, их задачи, кабинеты и специалисты.</p>
+<nav class="grid" id="dept-index" aria-label="Список отделов"></nav>
+</section>
+<section class="wrap tint" id="dept-list"></section>
+</main>
+<section id="insta"></section>
+<footer id="site-footer" class="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(async () => {
+  const d = await loadData('departments');
+  const items = (d && d.items) || [];
+  document.getElementById('dept-index').innerHTML = items.map((x, i) =>
+    '<a class="card" href="#dept-' + i + '"><h3>' + esc(x.name) + '</h3><p>Кабинет: ' + esc(x.room || '[номер]') + '</p></a>').join('');
+  document.getElementById('dept-list').innerHTML = items.map((x, i) => {
+    const staff = (x.staff || []);
+    return '<article class="dept" id="dept-' + i + '"><h2>' + esc(x.name) + '</h2>' +
+      '<div class="meta"><span>Руководитель: ' + esc(x.head || '[Ф.И.О.]') + '</span><span>Кабинет: ' + esc(x.room || '[номер]') + '</span><span>Телефон: ' + esc(x.phone || '[номер]') + '</span></div>' +
+      (x.tasks ? '<div>' + paragraphs(x.tasks) + '</div>' : '') +
+      (staff.length ? '<div class="table-box"><table class="staff"><thead><tr><th>Ф.И.О.</th><th>Должность</th><th>Кабинет</th></tr></thead><tbody>' +
+        staff.map(p => '<tr><td>' + esc(p.name) + '</td><td>' + esc(p.position) + '</td><td>' + esc(p.room || '') + '</td></tr>').join('') +
+        '</tbody></table></div>' : '<p class="lead">Список специалистов будет добавлен.</p>') +
+      '</article>';
+  }).join('');
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+})();
+</script>
+</body>
+</html>

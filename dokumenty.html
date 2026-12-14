@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Документы — ННЦРЗ, Карагандинская область</title>
+<meta name="claude:search" content="Официальный сайт территориального департамента по Карагандинской области национального центра развития здравоохранения: руководство, структура и отделы, новости, статистика, документы и контакты. Светлые страницы с тёмно-синей шапкой и бирюзовыми акцентами.">
+<meta name="description" content="Устав, положения и нормативные документы">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main>
+<section class="wrap">
+<h1 class="page-title">Документы</h1>
+<div class="doc-list" id="docs"></div>
+</section>
+</main>
+<section id="insta"></section>
+<footer id="site-footer" class="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(async () => {
+  const d = await loadData('documents');
+  const items = (d && d.items) || [];
+  document.getElementById('docs').innerHTML = items.map(x => {
+    const f = safeUrl(x.file);
+    return '<div class="doc"><span>' + esc(x.title) + (x.date ? ' <small style="font-weight:400;color:#4B5B6E">от ' + fmtDate(x.date) + '</small>' : '') + '</span>' +
+      (f ? '<a class="btn ghost" style="min-height:40px" href="' + f + '">Открыть</a>' : '<span class="pill">файл будет добавлен</span>') + '</div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

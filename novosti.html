@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новости — ННЦРЗ, Карагандинская область</title>
+<meta name="claude:search" content="Официальный сайт территориального департамента по Карагандинской области национального центра развития здравоохранения: руководство, структура и отделы, новости, статистика, документы и контакты. Светлые страницы с тёмно-синей шапкой и бирюзовыми акцентами.">
+<meta name="description" content="Новости территориального департамента">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main>
+<section class="wrap">
+<h1 class="page-title">Новости</h1>
+<div id="news-all" style="display:flex;flex-direction:column;gap:40px"></div>
+</section>
+</main>
+<section id="insta"></section>
+<footer id="site-footer" class="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(async () => {
+  const list = sortedNews(await loadData('news'));
+  document.getElementById('news-all').innerHTML = list.length ? list.map(n => {
+    const img = safeUrl(n.image);
+    return '<article class="article" id="' + esc(n.id) + '"><span class="date">' + fmtDate(n.date) + '</span><h2>' + esc(n.title) + '</h2>' +
+      (img ? '<img src="' + img + '" alt="">' : '') + paragraphs(n.body || n.summary) + '</article>';
+  }).join('') : '<div class="empty">Новостей пока нет.</div>';
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+})();
+</script>
+</body>
+</html>

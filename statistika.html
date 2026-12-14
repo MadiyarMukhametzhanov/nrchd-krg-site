@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Статистика и аналитика — ННЦРЗ, Карагандинская область</title>
+<meta name="claude:search" content="Официальный сайт территориального департамента по Карагандинской области национального центра развития здравоохранения: руководство, структура и отделы, новости, статистика, документы и контакты. Светлые страницы с тёмно-синей шапкой и бирюзовыми акцентами.">
+<meta name="description" content="Открытые агрегированные показатели и отчёты">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main>
+<section class="wrap">
+<h1 class="page-title">Статистика и аналитика</h1>
+<p class="lead">Открытые агрегированные показатели: отчёты Power BI, графики и аналитические материалы.</p>
+<div class="grid" id="reports" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr))"></div>
+</section>
+</main>
+<section id="insta"></section>
+<footer id="site-footer" class="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(async () => {
+  const d = await loadData('stats');
+  const items = (d && d.items) || [];
+  document.getElementById('reports').innerHTML = items.length ? items.map(r => {
+    const url = safeUrl(r.url), img = safeUrl(r.image);
+    let body = '';
+    if (r.kind === 'powerbi' && url) body = '<iframe src="' + url + '" title="' + esc(r.title) + '" loading="lazy" allowfullscreen></iframe>';
+    else if (img) body = '<img src="' + img + '" alt="' + esc(r.title) + '" style="border-radius:6px">';
+    return '<article class="report"><h3>' + esc(r.title) + '</h3>' + (r.description ? '<p class="lead" style="font-size:15px">' + esc(r.description) + '</p>' : '') +
+      body + (url ? '<a href="' + url + '" style="font-weight:600">Открыть отчёт полностью</a>' : '') + '</article>';
+  }).join('') : '<div class="empty">Отчёты будут опубликованы после согласования показателей.</div>';
+})();
+</script>
+</body>
+</html>

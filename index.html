@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Главная — ННЦРЗ, Карагандинская область</title>
+<meta name="claude:search" content="Официальный сайт территориального департамента по Карагандинской области национального центра развития здравоохранения: руководство, структура и отделы, новости, статистика, документы и контакты. Светлые страницы с тёмно-синей шапкой и бирюзовыми акцентами.">
+<meta name="description" content="Территориальный департамент ННЦРЗ имени Салидат Каирбековой по Карагандинской области">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main>
+<section class="hero">
+<div class="hero-text">
+<div class="eyebrow">Территориальный департамент</div>
+<h1>Национальный научный центр развития здравоохранения имени Салидат Каирбековой</h1>
+<div class="hero-sub"><img src="assets/img/gerb.png" alt="Герб Карагандинской области"><p>Территориальный департамент по Карагандинской области</p></div>
+<div class="actions"><a class="btn" href="rukovodstvo.html">Руководство</a><a class="btn ghost" href="novosti.html">Новости</a></div>
+</div>
+<div class="hero-logo"><img src="assets/img/logo.png" alt="Логотип ННЦРЗ: карта Казахстана в сетке связей"></div>
+</section>
+<section class="wrap tint"><div class="about"><h2>О центре</h2><p id="about-text"></p></div></section>
+<section class="wrap">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px"><h2 class="page-title">Новости</h2><a href="novosti.html" style="font-weight:600">Все новости</a></div>
+<div class="grid" id="news-latest"></div>
+</section>
+<section class="wrap tint">
+<h2 class="page-title">Разделы сайта</h2>
+<div class="grid">
+<a class="card" href="rukovodstvo.html"><h3>Руководство</h3><p>Директор и заместитель, приём граждан</p></a>
+<a class="card" href="struktura.html"><h3>Структура и отделы</h3><p>Отделы, кабинеты и специалисты</p></a>
+<a class="card" href="statistika.html"><h3>Статистика и аналитика</h3><p>Открытые показатели и отчёты</p></a>
+<a class="card" href="dokumenty.html"><h3>Документы</h3><p>Устав, положения, НПА</p></a>
+</div>
+</section>
+</main>
+<section id="insta"></section>
+<footer id="site-footer" class="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(async () => {
+  const s = await loadData('settings');
+  document.getElementById('about-text').textContent = (s && s.about) || '';
+  const list = sortedNews(await loadData('news')).slice(0, 3);
+  document.getElementById('news-latest').innerHTML = list.length ? list.map(newsCard).join('') : '<div class="empty">Новостей пока нет.</div>';
+})();
+</script>
+</body>
+</html>

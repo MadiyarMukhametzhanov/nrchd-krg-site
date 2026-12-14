@@ -1,0 +1,114 @@
+# Настройки панели управления сайтом (Decap CMS).
+# Перед запуском замените ВАШ-ЛОГИН/ИМЯ-РЕПОЗИТОРИЯ на свои (см. ИНСТРУКЦИЯ.md).
+backend:
+  name: github
+  repo: ВАШ-ЛОГИН/ИМЯ-РЕПОЗИТОРИЯ
+  branch: main
+  commit_messages:
+    update: "Обновлено: {{slug}}"
+
+locale: ru
+media_folder: uploads
+public_folder: uploads
+
+collections:
+  - name: content
+    label: "Содержимое сайта"
+    editor: { preview: false }
+    files:
+      - name: news
+        label: "Новости"
+        file: data/news.json
+        fields:
+          - label: "Новости"
+            name: items
+            widget: list
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - { label: "Дата", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false }
+              - { label: "Заголовок", name: title, widget: string }
+              - { label: "Кратко (для карточки)", name: summary, widget: text, required: false }
+              - { label: "Фото", name: image, widget: image, required: false }
+              - { label: "Текст новости (абзац — с новой строки)", name: body, widget: text }
+              - { label: "Адрес-метка (латиницей, необязательно)", name: id, widget: string, required: false }
+
+      - name: leaders
+        label: "Руководство"
+        file: data/leaders.json
+        fields:
+          - label: "Руководители"
+            name: items
+            widget: list
+            summary: "{{fields.position}}: {{fields.name}}"
+            fields:
+              - { label: "Ф.И.О.", name: name, widget: string }
+              - { label: "Должность", name: position, widget: string }
+              - { label: "Фото", name: photo, widget: image, required: false }
+              - { label: "Приём граждан", name: reception, widget: string, required: false }
+              - { label: "Кабинет", name: room, widget: string, required: false }
+              - { label: "Телефон", name: phone, widget: string, required: false }
+              - { label: "Биография / курируемые направления", name: bio, widget: text, required: false }
+
+      - name: departments
+        label: "Отделы"
+        file: data/departments.json
+        fields:
+          - label: "Отделы"
+            name: items
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Название отдела", name: name, widget: string }
+              - { label: "Руководитель отдела", name: head, widget: string, required: false }
+              - { label: "Кабинет", name: room, widget: string, required: false }
+              - { label: "Телефон", name: phone, widget: string, required: false }
+              - { label: "Задачи отдела", name: tasks, widget: text, required: false }
+              - label: "Специалисты"
+                name: staff
+                widget: list
+                required: false
+                summary: "{{fields.name}} — {{fields.position}}"
+                fields:
+                  - { label: "Ф.И.О.", name: name, widget: string }
+                  - { label: "Должность", name: position, widget: string }
+                  - { label: "Кабинет", name: room, widget: string, required: false }
+
+      - name: documents
+        label: "Документы"
+        file: data/documents.json
+        fields:
+          - label: "Документы"
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Название", name: title, widget: string }
+              - { label: "Файл (PDF)", name: file, widget: file, required: false }
+              - { label: "Дата документа", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, required: false }
+              - { label: "Примечание", name: note, widget: string, required: false }
+
+      - name: stats
+        label: "Статистика"
+        file: data/stats.json
+        fields:
+          - label: "Отчёты"
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Название", name: title, widget: string }
+              - { label: "Описание", name: description, widget: text, required: false }
+              - { label: "Вид", name: kind, widget: select, options: [{label: "Отчёт Power BI (встроить)", value: powerbi}, {label: "Ссылка", value: link}, {label: "Картинка с графиком", value: image}] }
+              - { label: "Ссылка (для Power BI — «Опубликовать в веб»)", name: url, widget: string, required: false }
+              - { label: "Картинка", name: image, widget: image, required: false }
+
+      - name: settings
+        label: "Контакты и общий текст"
+        file: data/settings.json
+        fields:
+          - { label: "Адрес", name: address, widget: string, required: false }
+          - { label: "Телефон", name: phone, widget: string, required: false }
+          - { label: "Электронная почта", name: email, widget: string }
+          - { label: "Режим работы", name: hours, widget: string, required: false }
+          - { label: "Instagram (ссылка)", name: instagram, widget: string }
+          - { label: "Текст «О центре» на главной", name: about, widget: text }

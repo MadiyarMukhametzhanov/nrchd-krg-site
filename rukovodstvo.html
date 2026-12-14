@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руководство — ННЦРЗ, Карагандинская область</title>
+<meta name="claude:search" content="Официальный сайт территориального департамента по Карагандинской области национального центра развития здравоохранения: руководство, структура и отделы, новости, статистика, документы и контакты. Светлые страницы с тёмно-синей шапкой и бирюзовыми акцентами.">
+<meta name="description" content="Руководство территориального департамента">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header id="site-header" class="site-header"></header>
+<main>
+<section class="wrap">
+<h1 class="page-title">Руководство</h1>
+<div class="leaders" id="leaders"></div>
+</section>
+</main>
+<section id="insta"></section>
+<footer id="site-footer" class="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(async () => {
+  const d = await loadData('leaders');
+  const items = (d && d.items) || [];
+  const line = (label, v) => '<p>' + label + ': ' + (v ? esc(v) : '[будет добавлено]') + '</p>';
+  document.getElementById('leaders').innerHTML = items.map(p => {
+    const photo = safeUrl(p.photo);
+    return '<article class="leader">' +
+      (photo ? '<img class="photo" src="' + photo + '" alt="' + esc(p.name) + '">' : '<div class="photo placeholder">Фото</div>') +
+      '<div class="info"><div class="eyebrow">' + esc(p.position) + '</div><h3>' + esc(p.name) + '</h3>' +
+      line('Приём граждан', p.reception) + line('Кабинет', p.room) + line('Телефон', p.phone) +
+      (p.bio ? '<p>' + esc(p.bio) + '</p>' : '') + '</div></article>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+/* Палитра и шрифты сайта. Цвета меняются здесь, в одном месте. */
+:root{
+  --navy:#12284C; --navy-dark:#0C1C38; --teal:#0E6E7E;
+  --mist:#EAF3F5; --line:#D5E2E7; --slot:#E4EEF1;
+  --text:#12284C; --muted:#3C4C5F; --bg:#FFFFFF;
+  --display:'Manrope',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.55}
+img{max-width:100%}
+a{color:var(--teal)} a:hover{color:var(--navy)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.15;text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Шапка */
+.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding:14px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.brand img{width:50px;height:50px;object-fit:contain}
+.brand-name{display:flex;flex-direction:column;font-family:var(--display);font-weight:800;font-size:14px;line-height:1.25;max-width:340px}
+.brand-name small{font-family:var(--body);font-weight:500;font-size:12px;color:#4B5B6E}
+.site-nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;font-weight:500}
+.site-nav a{color:var(--text);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.site-nav a:hover,.site-nav a[aria-current="page"]{border-bottom-color:var(--teal)}
+
+/* Общие блоки */
+.wrap{padding:64px clamp(16px,4vw,48px);display:flex;flex-direction:column;gap:32px}
+.wrap.tint{background:var(--mist)}
+.page-title{font-size:clamp(30px,4vw,42px)}
+.lead{margin:0;font-size:17px;color:var(--muted);max-width:680px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.card{display:flex;flex-direction:column;gap:6px;padding:22px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);text-decoration:none}
+.card h3{font-size:19px}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font-weight:600;text-decoration:none;background:var(--navy);color:#fff;border:2px solid var(--navy)}
+.btn:hover{background:var(--navy-dark);color:#fff}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:#fff}
+.placeholder{background:var(--slot);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:#3E5563;padding:16px}
+.empty{padding:24px;border:1px dashed #9DB4BE;border-radius:10px;color:var(--muted);background:var(--bg)}
+
+/* Главная */
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px;padding:64px clamp(16px,4vw,48px)}
+.hero-text{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:20px;max-width:760px}
+.hero h1{font-size:clamp(32px,4.4vw,48px);line-height:1.12}
+.hero-sub{display:flex;align-items:center;gap:14px}
+.hero-sub img{width:52px;height:52px;object-fit:contain}
+.hero-sub p{margin:0;font-size:19px;color:var(--muted)}
+.hero-logo{flex:0 1 340px;display:flex;justify-content:center}
+.hero-logo img{width:100%;max-width:340px;height:auto}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.about{display:flex;flex-wrap:wrap;gap:20px 56px}
+.about h2{flex:0 1 260px;font-size:30px}
+.about p{flex:1 1 420px;min-width:0;margin:0;font-size:17px;color:#2F3F52;max-width:760px}
+
+/* Руководство */
+.leaders{display:flex;flex-wrap:wrap;gap:28px}
+.leader{flex:1 1 420px;min-width:0;max-width:660px;display:flex;flex-wrap:wrap;gap:24px;padding:24px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.leader .photo{flex:0 0 170px;width:170px;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.leader .info{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.leader h3{font-size:23px;line-height:1.2}
+.leader p{margin:0;font-size:15px;color:var(--muted)}
+
+/* Отделы */
+.dept{display:flex;flex-direction:column;gap:14px;padding:24px;border:1px solid var(--line);border-radius:10px;background:var(--bg);scroll-margin-top:100px}
+.dept h2{font-size:24px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:var(--muted)}
+.staff{width:100%;border-collapse:collapse;font-size:15px}
+.staff th,.staff td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.staff th{font-size:13px;font-weight:600;color:var(--muted);background:var(--mist)}
+.table-box{overflow-x:auto}
+
+/* Новости */
+.news-card{display:flex;flex-direction:column;gap:10px;color:var(--text);text-decoration:none}
+.news-card img,.news-card .placeholder{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.news-card h3{font-size:19px;line-height:1.3}
+.date{font-size:13px;color:#4B5B6E;font-variant-numeric:tabular-nums}
+.article{display:flex;flex-direction:column;gap:14px;max-width:760px;padding-bottom:40px;border-bottom:1px solid var(--line);scroll-margin-top:100px}
+.article h2{font-size:28px}
+.article img{border-radius:8px;width:100%;max-height:440px;object-fit:cover}
+.article p{margin:0;font-size:17px;color:#2F3F52}
+
+/* Документы и статистика */
+.doc-list{display:flex;flex-direction:column;max-width:880px;border-top:1px solid var(--line)}
+.doc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.doc span{font-size:17px;font-weight:600}
+.pill{font-size:13px;color:#3E5563;background:var(--slot);border-radius:20px;padding:4px 12px}
+.report{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.report iframe{width:100%;aspect-ratio:16/10;border:0;border-radius:6px;background:var(--slot)}
+
+/* Instagram и подвал */
+.insta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding:48px clamp(16px,4vw,48px);background:var(--navy);color:#fff}
+.insta h2{font-size:28px}
+.insta p{margin:6px 0 0;color:#D5E2EC;font-size:17px}
+.insta .btn{background:#fff;color:var(--navy);border-color:#fff}
+.site-footer{padding:44px clamp(16px,4vw,48px);background:var(--navy-dark);color:#C8D6E3;display:flex;flex-wrap:wrap;gap:28px 64px;font-size:15px}
+.site-footer > div{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.site-footer strong{font-family:var(--display);font-size:17px;color:#fff}
+.site-footer a{color:#fff}
