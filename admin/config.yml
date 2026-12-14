@@ -84,10 +84,12 @@ collections:
             widget: list
             summary: "{{fields.title}}"
             fields:
-              - { label: "Название", name: title, widget: string }
-              - { label: "Файл (PDF)", name: file, widget: file, required: false }
+              - { label: "Название (кратко)", name: title, widget: string }
+              - { label: "Номер приказа / документа", name: number, widget: string, required: false }
               - { label: "Дата документа", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD.MM.YYYY", time_format: false, required: false }
-              - { label: "Примечание", name: note, widget: string, required: false }
+              - { label: "О чём документ (кратко)", name: note, widget: text, required: false }
+              - { label: "Файл (PDF, необязательно)", name: file, widget: file, required: false }
+              - { label: "Ссылка на источник (необязательно, если файл не загружен)", name: url, widget: string, required: false }
 
       - name: stats
         label: "Статистика"

@@ -28,8 +28,14 @@
   const items = (d && d.items) || [];
   document.getElementById('docs').innerHTML = items.map(x => {
     const f = safeUrl(x.file);
-    return '<div class="doc"><span>' + esc(x.title) + (x.date ? ' <small style="font-weight:400;color:#4B5B6E">от ' + fmtDate(x.date) + '</small>' : '') + '</span>' +
-      (f ? '<a class="btn ghost" style="min-height:40px" href="' + f + '">Открыть</a>' : '<span class="pill">файл будет добавлен</span>') + '</div>';
+    const link = safeUrl(x.url);
+    const meta = [x.number ? '№ ' + esc(x.number) : '', x.date ? 'от ' + fmtDate(x.date) : ''].filter(Boolean).join(' ');
+    const action = f ? '<a class="btn ghost" style="min-height:40px" href="' + f + '">Открыть файл</a>'
+      : (link ? '<a class="btn ghost" style="min-height:40px" href="' + link + '" target="_blank" rel="noopener">Открыть источник</a>'
+      : '<span class="pill">файл будет добавлен</span>');
+    return '<div class="doc"><div><span>' + esc(x.title) + '</span>' +
+      (meta ? ' <small style="font-weight:400;color:#4B5B6E">' + meta + '</small>' : '') +
+      (x.note ? '<p style="margin:6px 0 0;color:#4B5B6E">' + esc(x.note) + '</p>' : '') + '</div>' + action + '</div>';
   }).join('');
 })();
 </script>
