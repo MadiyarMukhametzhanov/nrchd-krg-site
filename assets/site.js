@@ -94,13 +94,19 @@ function sortedNews(data) {
 function igEmbed(url) {
   url = String(url ?? '').trim();
   if (!/^https:\/\/www\.instagram\.com\/(p|reel)\/[\w-]+\/?/.test(url)) return '';
-  if (!document.querySelector('script[src="https://www.instagram.com/embed.js"]')) {
+  const block = '<blockquote class="instagram-media" data-instgrm-permalink="' + esc(url) +
+    '" data-instgrm-version="14" style="max-width:540px;width:100%;margin:0"></blockquote>';
+  const link = '<p><a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">Открыть публикацию в Instagram</a></p>';
+  if (window.instgrm) {
+    setTimeout(() => window.instgrm.Embeds.process(), 0);
+  } else if (!document.querySelector('script[src="https://www.instagram.com/embed.js"]')) {
     const sc = document.createElement('script');
-    sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
+    sc.async = true;
+    sc.src = 'https://www.instagram.com/embed.js';
+    sc.onload = () => window.instgrm && window.instgrm.Embeds.process();
     document.body.appendChild(sc);
   }
-  setTimeout(() => window.instgrm && window.instgrm.Embeds.process(), 800);
-  return '<blockquote class="instagram-media" data-instgrm-permalink="' + esc(url) + '" data-instgrm-version="14" style="max-width:540px;width:100%;margin:0"></blockquote>';
+  return block + link;
 }
 
 document.addEventListener('DOMContentLoaded', () => { renderHeader(); renderFooter(); });
