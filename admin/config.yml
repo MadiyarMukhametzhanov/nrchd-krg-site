@@ -2,7 +2,7 @@
 # Перед запуском замените ВАШ-ЛОГИН/ИМЯ-РЕПОЗИТОРИЯ на свои (см. ИНСТРУКЦИЯ.md).
 backend:
   name: github
-  repo: MadiyarMukhametzhanov/nrchd-krg-site
+  repo: ВАШ-ЛОГИН/ИМЯ-РЕПОЗИТОРИЯ
   branch: main
   commit_messages:
     update: "Обновлено: {{slug}}"
@@ -30,6 +30,7 @@ collections:
               - { label: "Кратко (для карточки)", name: summary, widget: text, required: false }
               - { label: "Фото", name: image, widget: image, required: false }
               - { label: "Текст новости (абзац — с новой строки)", name: body, widget: text }
+              - { label: "Ссылка на публикацию Instagram (необязательно, вида https://www.instagram.com/p/...)", name: instagram, widget: string, required: false }
               - { label: "Адрес-метка (латиницей, необязательно)", name: id, widget: string, required: false }
 
       - name: leaders
