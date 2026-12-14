@@ -1,3 +1,9 @@
 {
-  "items": []
+  "items": [
+    {
+      "title": "Индикаторы ДКПН",
+      "kind": "powerbi",
+      "url": "https://app.powerbi.com/view?r=eyJrIjoiNzIxMjk1MDMtMWQzMi00ODhhLWE2MjctMDBjMDcyNWExOWQ3IiwidCI6ImJlZjMyZmQ3LTJkMzItNGM5ZS1iYTRjLTE3NGMzMWI3ZmM3MCIsImMiOjl9"
+    }
+  ]
 }
