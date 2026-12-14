@@ -2,7 +2,7 @@
 # Перед запуском замените ВАШ-ЛОГИН/ИМЯ-РЕПОЗИТОРИЯ на свои (см. ИНСТРУКЦИЯ.md).
 backend:
   name: github
-  repo: https://nrchd-krg-site.netlify.app/
+  repo: MadiyarMukhametzhanov/nrchd-krg-site
   branch: main
   commit_messages:
     update: "Обновлено: {{slug}}"
