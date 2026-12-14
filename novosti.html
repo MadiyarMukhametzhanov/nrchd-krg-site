@@ -27,8 +27,11 @@
   const list = sortedNews(await loadData('news'));
   document.getElementById('news-all').innerHTML = list.length ? list.map(n => {
     const img = safeUrl(n.image);
+    const vid = safeUrl(n.video);
     return '<article class="article" id="' + esc(n.id) + '"><span class="date">' + fmtDate(n.date) + '</span><h2>' + esc(n.title) + '</h2>' +
-      (img ? '<img src="' + img + '" alt="">' : '') + paragraphs(n.body || n.summary) + igEmbed(n.instagram) + '</article>';
+      (img ? '<img src="' + img + '" alt="">' : '') + paragraphs(n.body || n.summary) +
+      (vid ? '<video controls preload="metadata" src="' + vid + '" style="width:100%;max-width:720px;border-radius:12px;margin:16px 0"></video>' : '') +
+      igEmbed(n.instagram) + '</article>';
   }).join('') : '<div class="empty">Новостей пока нет.</div>';
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 })();
